@@ -1,0 +1,31 @@
+version: '3.8'
+
+services:
+  backend:
+    # 1. Build the image using the Dockerfile in the current directory
+    build:
+      context: . 
+    
+    container_name: task_manager_backend
+    
+    # 2. Map ports: Host:Container. Access the app via http://localhost:8000
+    ports:
+      - "8000:8000"
+      
+    # 3. Mount volumes for persistence and development
+    volumes:
+      # Mount the current host directory to the container's working directory
+      - .:/usr/src/app 
+      
+      # Use a named volume to persist the SQLite database file
+      # The database file path is defined in infrastructure/config.py (./task_manager.db)
+      - task_manager_data:/usr/src/app 
+      
+    # 4. Override the CMD for development (optional but useful)
+    command: uvicorn api.app:app --host 0.0.0.0 --port 8000 --reload 
+
+# 5. Define the named volume
+volumes:
+  task_manager_data:
+    # This volume ensures that the SQLite file (task_manager.db) persists
+    # even if you stop and remove the container.

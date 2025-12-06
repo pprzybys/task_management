@@ -1,0 +1,77 @@
+# ----------------------------------------------------------------------
+# 1. Virtual Environments
+# ----------------------------------------------------------------------
+# Ignore all virtual environment directories
+venv/
+.venv/
+env/
+/bin/
+/include/
+/lib/
+/local/
+
+# Python executable, cache, and compiled files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# pip installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ----------------------------------------------------------------------
+# 2. Dependencies and Distribution
+# ----------------------------------------------------------------------
+# Built distributions
+dist/
+build/
+*.egg-info/
+
+# Ignore packages installed into the project's root
+# (sometimes happens with pip install -e .)
+*.egg
+
+# ----------------------------------------------------------------------
+# 3. FastAPI/SQLAlchemy/Database Specific
+# ----------------------------------------------------------------------
+# Local SQLite database files (matches your task_manager/infrastructure/database setup)
+*.db
+*.sqlite
+*.sqlite3
+/data/
+database.db
+
+# Alembic migration files (if used for database migrations)
+alembic/versions/*.pyc
+
+# ----------------------------------------------------------------------
+# 4. Operating System and Editor Files
+# ----------------------------------------------------------------------
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.#*
+.fuse_hidden*
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# IDEs (Integrated Development Environments)
+# PyCharm
+.idea/
+# VS Code
+.vscode/
+
+# Jupyter/IPython Notebook files
+.ipynb_checkpoints
+
+# Environment variables
+# Used for sensitive keys and configuration
+.env
+.flaskenv

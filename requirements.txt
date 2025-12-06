@@ -1,0 +1,11 @@
+# Web Framework and Server
+fastapi==0.111.0
+uvicorn[standard]==0.30.1
+
+# Data Validation and ORM
+pydantic==2.7.4
+sqlalchemy==2.0.30
+
+# Utilities and Time Management (Often implicitly needed by frameworks)
+# If using UUIDs and datetime, we ensure standard libraries are compatible
+python-dotenv==1.0.1 # Useful for handling configuration and environment variables
